@@ -6,7 +6,6 @@ import (
     "path/filepath"
 )
 
-const workSpaceLocation = "desktop/workspace/gator"
 const configFileName = ".gatorconfig.json"
 
 type Config struct {
@@ -45,7 +44,7 @@ func getConfigFilePath() (string, error) {
 		return "", err
 	}
 
-	fullPath := filepath.Join(home, workSpaceLocation,configFileName)
+	fullPath := filepath.Join(home,configFileName)
 	return fullPath, nil
 }
 
