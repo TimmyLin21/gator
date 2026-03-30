@@ -1,9 +1,5 @@
 # **Gator \- RSS Reader**
 
-\[TOC\]
-
----
-
 Gator is a CLI-based RSS feed aggregator built in **Go**. It allows multiple users to register, follow their favorite blogs, and aggregate posts into a local **PostgreSQL** database.
 
 ## **🛠 Prerequisites**
@@ -14,24 +10,14 @@ Before installing Gator, ensure you have the following installed:
 * **Postgres**:  
   * **macOS**: brew install postgresql@15  
   * **Linux**: sudo apt update && sudo apt install postgresql postgresql-contrib  
-* **Goose**: Required for database migrations.  
-  ```Bash  
-  go install github.com/pressly/goose/v3/cmd/goose@latest
-  ```
 
 
 **🚀 Installation**
 
-1. **Clone the repository:**  
-   ```Bash  
-   git clone https://github.com/yourusername/gator.git  
-   cd gator
-   ```
-
-2. **Install the binary:**  
+1. **Install the binary:**  
    From the root of the project, run:  
    ```Bash  
-   go install .
+   go install github.com/TimmyLin21/gator@latest
    ```
  
     >   **Note:** Ensure your $GOPATH/bin (usually \~/go/bin) is in your system's PATH to run >the gator command from any directory.  
@@ -46,13 +32,7 @@ Gator requires a connection to a PostgreSQL database to store users and feeds.
    CREATE DATABASE gator;
    ```
 
-2. **Run Migrations:**  
-   Navigate to your schema directory and run:  
-   ```Bash  
-   goose postgres "postgres://username:@localhost:5432/gator?sslmode=disable" up
-   ```
-
-3. **Setup Config File:**  
+2. **Setup Config File:**  
    Create a \~/.gatorconfig.json file in your home directory:  
    ```JSON  
    {  
@@ -105,5 +85,3 @@ Get started with these three steps:
    ```Bash  
    gator agg 1m
    ```
-
----
